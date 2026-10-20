@@ -1,0 +1,51 @@
+# Konfigurasi TWOM grinding bot — layar 1608x720
+# Koordinat tombol sesuai penomoran user.
+
+adb_serial: "10.56.113.67:5555"          # serial device
+
+# --- Tombol (koordinat user) ---
+dpad:                   # swipe/tahan untuk jalan
+  down: [198, 649]      # no 1
+  up:   [207, 507]      # no 2
+  left: [121, 565]      # no 3
+  right: [297, 569]     # no 4
+skill_attack: [1309, 667]  # no 5 — skill 1 serang monster
+skill_heal:   [1309, 550]  # no 6 — skill 2 heal
+potion:       [1319, 390]  # no 7 — potion
+pickup:       [1532, 450]  # no 8 — pick drop item
+
+# --- Bar HP/MP (di dalam kotak biru no 9, kiri atas) ---
+hp_bar: {x0: 145, y0: 30, x1: 333, y1: 52, mode: red}
+mp_bar: {x0: 141, y0: 64, x1: 265, y1: 84, mode: blue}
+colors:
+  red:  {r_min: 150, g_max: 110, b_max: 110}
+  blue: {b_min: 120, r_max: 110, g_max: 150}
+
+# --- Ambang HP ---
+potion_threshold: 35    # HP% di bawah ini -> tap potion (no 7)
+heal_threshold: 60      # HP% di bawah ini -> tap skill heal (no 6)
+potion_cooldown: 8      # detik jeda antar potion
+heal_cooldown: 12       # detik jeda antar heal
+
+# --- Serangan (flow user: tap skill 1 beberapa kali, rentang 2 detik) ---
+attack_taps: 3
+attack_tap_gap: 2.0
+
+# --- Deteksi monster: gerakan (motion) di area permainan ---
+# Selain motion, kalau ada template di folder templates/, bot juga memakai
+# template matching (butuh opencv). Template bernama drop_*.png = drop item.
+play_area: {x0: 300, y0: 100, x1: 1300, y1: 550}
+motion_threshold: 1200  # piksel bergerak (frame 402x180) -> anggap ada aktivitas/monster
+settle_time: 2.0        # abaikan motion selama ini setelah wander (kamera masih geser)
+templates_dir: "templates"
+
+# --- Wander (tak ada monster -> jalan pakai dpad) ---
+wander_duration: 1.2    # detik tahan dpad per langkah wander
+wander_order: [up, right, down, left]
+
+# --- Drop item ---
+player_pos: [804, 360]  # posisi karakter di layar (kamera mengikuti player)
+walk_px_per_sec: 300    # perkiraan kecepatan jalan (piksel/detik) — tune bila perlu
+
+max_runtime_min: 90
+log_interval: 15
